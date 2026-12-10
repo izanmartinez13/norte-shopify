@@ -1,0 +1,68 @@
+/* NORTE motion — Emil Kowalski principles: transform/opacity only, strong curves, reduced-motion aware */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Press feedback on every pressable element */
+.button,
+.button-secondary,
+button[type='submit'],
+.add-to-cart-button {
+  transition: transform 160ms var(--ease-out), background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+.button:active,
+.button-secondary:active,
+button[type='submit']:active,
+.add-to-cart-button:active {
+  transform: scale(0.97);
+}
+
+/* Product cards: hover only on real pointers */
+product-card img,
+.product-card img {
+  transition: transform 300ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  product-card:hover img,
+  .product-card:hover img {
+    transform: scale(1.02);
+  }
+}
+
+/* Home hero: staggered entrance, plays once on load */
+@keyframes norte-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.template-index main .shopify-section:first-child .hero__content-wrapper > * {
+  animation: norte-rise 500ms var(--ease-out) both;
+}
+.template-index main .shopify-section:first-child .hero__content-wrapper > *:nth-child(2) { animation-delay: 60ms; }
+.template-index main .shopify-section:first-child .hero__content-wrapper > *:nth-child(3) { animation-delay: 120ms; }
+.template-index main .shopify-section:first-child .hero__content-wrapper > *:nth-child(4) { animation-delay: 180ms; }
+.template-index main .shopify-section:first-child .hero__content-wrapper > *:nth-child(5) { animation-delay: 240ms; }
+
+/* Home sections: reveal once when scrolled into view (only when JS is running) */
+.norte-reveal-ready .norte-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+}
+.norte-reveal-ready .norte-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Reduced motion: keep fades, drop movement */
+@media (prefers-reduced-motion: reduce) {
+  .button:active,
+  .button-secondary:active,
+  button[type='submit']:active,
+  .add-to-cart-button:active { transform: none; }
+  product-card:hover img,
+  .product-card:hover img { transform: none; }
+  @keyframes norte-rise { from { opacity: 0; } to { opacity: 1; } }
+  .norte-reveal-ready .norte-reveal { transform: none; transition: opacity 300ms ease; }
+}
